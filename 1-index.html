@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descent — scroll to the bottom of the ocean</title>
+<meta name="description" content="A scroll-driven dive through the five zones of the ocean, from sunlit surface water to Challenger Deep, 10,935 metres down.">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<a class="skip" href="#zones">Skip to the zones</a>
+
+<div class="gauge" id="gauge" aria-hidden="true">
+  <div class="gauge-track"><div class="gauge-fill" id="gaugeFill"></div></div>
+  <div class="gauge-depth" id="gaugeDepth">0 m</div>
+</div>
+
+<header class="hero" id="top">
+  <p class="hero-kicker">A scroll-powered dive</p>
+  <h1 class="hero-title">The ocean is deeper<br>than you think.</h1>
+  <p class="hero-sub">Five zones between the surface and the deepest known point on Earth.
+     Keep scrolling and this page takes you down all 10,935 metres of it.</p>
+  <a class="btn" href="#sunlight">Start the descent</a>
+  <p class="hero-hint">The depth gauge on the right tracks you.</p>
+</header>
+
+<main id="zones">
+
+  <section class="zone" id="sunlight" data-zone="0">
+    <div class="zone-inner">
+      <p class="zone-range">0 to 200 m</p>
+      <h2 class="zone-name">The sunlight zone</h2>
+      <p class="zone-fact">Almost all of the ocean&rsquo;s life lives up here, where the sun still
+      reaches. This thin top layer holds coral reefs, kelp forests, sea turtles and
+      nearly every fish you have ever eaten.</p>
+      <p class="zone-fact">Below 200 metres there is not enough light left for
+      photosynthesis. Everything under this line runs on what falls from above.</p>
+      <svg class="creature" viewBox="0 0 120 60" role="img" aria-label="A sea turtle" style="--drift:0.15">
+        <ellipse cx="60" cy="32" rx="30" ry="18" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="94" cy="28" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M40 44 L28 54 M40 20 L28 10 M78 46 L88 56 M78 18 L86 8" stroke="currentColor" stroke-width="2" fill="none"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="zone" id="twilight" data-zone="1">
+    <div class="zone-inner">
+      <p class="zone-range">200 to 1,000 m</p>
+      <h2 class="zone-name">The twilight zone</h2>
+      <p class="zone-fact">Sunlight thins to a faint blue and then gives out. Most animals
+      here answer the dark by making their own light, and every night trillions of them
+      swim up toward the surface to feed, the largest migration on Earth.</p>
+      <p class="zone-fact">The lanternfish, a fish the size of your finger, is by some
+      estimates the most numerous vertebrate on the planet.</p>
+      <svg class="creature" viewBox="0 0 120 60" role="img" aria-label="A lanternfish" style="--drift:0.3">
+        <path d="M20 30 Q45 14 80 26 L102 18 L96 30 L102 42 L80 34 Q45 46 20 30 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="88" cy="26" r="2.4" fill="currentColor"/>
+        <circle class="glow-dot" cx="42" cy="38" r="2" fill="currentColor"/>
+        <circle class="glow-dot" cx="54" cy="40" r="2" fill="currentColor"/>
+        <circle class="glow-dot" cx="66" cy="38" r="2" fill="currentColor"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="zone" id="midnight" data-zone="2">
+    <div class="zone-inner">
+      <p class="zone-range">1,000 to 4,000 m</p>
+      <h2 class="zone-name">The midnight zone</h2>
+      <p class="zone-fact">No sunlight has ever reached this water. The pressure down here
+      is hundreds of times what you feel at the surface, and the only light comes from
+      the animals themselves.</p>
+      <p class="zone-fact">The giant squid grows eyes up to 27 centimetres across, among
+      the largest of any animal, all the better to catch what little light there is.</p>
+      <svg class="creature" viewBox="0 0 120 70" role="img" aria-label="An anglerfish" style="--drift:0.45">
+        <path d="M25 40 Q30 18 62 18 Q98 18 98 40 Q98 58 62 58 Q30 58 25 40 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M42 44 L48 50 M54 46 L58 52 M68 46 L66 52" stroke="currentColor" stroke-width="2" fill="none"/>
+        <path d="M62 18 Q60 6 72 4" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle class="glow-dot" cx="74" cy="5" r="3" fill="currentColor"/>
+        <circle cx="84" cy="32" r="2.4" fill="currentColor"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="zone" id="abyss" data-zone="3">
+    <div class="zone-inner">
+      <p class="zone-range">4,000 to 6,000 m</p>
+      <h2 class="zone-name">The abyss</h2>
+      <p class="zone-fact">The water sits just above freezing and the floor is a plain of
+      soft mud stretching for thousands of kilometres. Food arrives slowly, as a steady
+      fall of crumbs from the surface called marine snow.</p>
+      <p class="zone-fact">The dumbo octopus, the deepest-living octopus known, has been
+      filmed past 6,900 metres, drifting just above the mud.</p>
+      <svg class="creature" viewBox="0 0 120 80" role="img" aria-label="A dumbo octopus" style="--drift:0.6">
+        <path d="M45 20 Q60 4 75 20 Q85 34 78 52 L42 52 Q35 34 45 20 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M45 22 Q34 18 32 28 M75 22 Q86 18 88 28" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M46 52 L42 66 M54 52 L52 68 M62 52 L64 68 M70 52 L74 66" stroke="currentColor" stroke-width="2" fill="none"/>
+        <circle cx="54" cy="30" r="2" fill="currentColor"/>
+        <circle cx="66" cy="30" r="2" fill="currentColor"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="zone" id="hadal" data-zone="4">
+    <div class="zone-inner">
+      <p class="zone-range">6,000 to 10,935 m</p>
+      <h2 class="zone-name">The hadal zone</h2>
+      <p class="zone-fact">Named for Hades, this is the water inside the deep trenches:
+      narrow slots in the seafloor that together make up the least visited habitat on
+      Earth. More people have stood on the Moon than have been to the bottom of it.</p>
+      <p class="zone-fact">Even here there is life. A snailfish filmed at about 8,336
+      metres holds the record for the deepest fish ever seen.</p>
+      <svg class="creature" viewBox="0 0 120 50" role="img" aria-label="A snailfish" style="--drift:0.75">
+        <path d="M14 26 Q40 12 72 22 L104 26 L72 32 Q40 40 14 26 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="86" cy="24" r="2" fill="currentColor"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="floor" id="floor">
+    <div class="zone-inner">
+      <p class="zone-range">10,935 m</p>
+      <h2 class="zone-name">Challenger Deep</h2>
+      <p class="zone-fact">You are at the bottom of the Mariana Trench, the deepest known
+      point in the ocean. The pressure is about 1,100 times the surface. Mount Everest,
+      at 8,849 metres, would fit down here with more than two kilometres to spare.</p>
+      <p class="zone-fact">The scroll back up is the short version. Research submersibles
+      take hours.</p>
+      <a class="btn btn-light" href="#top">Back to the surface</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Descent, a one-page scroll experiment. Depths and zone boundaries are the standard
+  figures used in oceanography; creature records are as published and rounded.</p>
+  <p>Built December 2026. Nothing on this page is tracked or measured.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

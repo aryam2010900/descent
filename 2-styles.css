@@ -1,0 +1,226 @@
+/* Descent — a scroll-driven dive through the ocean's zones.
+   One deepening blue ramp, near-white text all the way down (4.5:1+ at
+   every stop). JS paints the wash along the scroll; the per-zone fallback
+   colours below keep every section readable without it. */
+
+:root {
+  --accent: #ffb067;
+  --surface-1: #2f6f97;
+  --surface-2: #2a6488;
+  --surface-3: #1e4d6e;
+  --surface-4: #12395a;
+  --surface-5: #0a2440;
+  --surface-6: #050f1e;
+  --surface-7: #02070f;
+  --ink: #eef6fa;
+  --ink-soft: #e2eff6;
+  --btn-ink: #0b2a44;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--surface-1);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+/* no-JS fallback: one solid colour per zone, deepens down the page */
+.zone:nth-of-type(1) { background: var(--surface-1); }
+.zone:nth-of-type(2) { background: var(--surface-2); }
+.zone:nth-of-type(3) { background: var(--surface-3); }
+.zone:nth-of-type(4) { background: var(--surface-4); }
+.zone:nth-of-type(5) { background: var(--surface-5); }
+.floor               { background: var(--surface-7); }
+
+/* with JS the body carries the wash instead */
+.js body { background: var(--surface-1); }
+.js .zone, .js .floor { background: transparent; }
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  background: var(--ink);
+  color: var(--btn-ink);
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  transition: top 0.15s ease;
+}
+.skip:focus { top: 1rem; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* hero */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem clamp(1.25rem, 6vw, 5rem);
+}
+.hero > * { max-width: 72rem; }
+.hero-kicker {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  margin: 0 0 0.75rem;
+}
+.hero-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.4rem, 7vw, 4.6rem);
+  line-height: 1.08;
+  margin: 0 0 1.25rem;
+}
+.hero-sub {
+  max-width: 34rem;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  margin: 0 0 2rem;
+}
+.hero-hint {
+  margin: 1.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.btn {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--ink);
+  color: var(--btn-ink);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.85rem 1.6rem;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+}
+.btn:hover { background: #ffffff; }
+.btn:active { transform: translateY(1px); }
+
+/* zones */
+.zone, .floor {
+  min-height: 170vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.floor { min-height: 100vh; align-items: center; }
+
+.zone-inner {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 40rem;
+  padding: 2rem clamp(1.25rem, 6vw, 4rem);
+}
+
+.zone-range {
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 0.5rem;
+  opacity: 0.75;
+}
+.zone-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: clamp(2rem, 5.5vw, 3.4rem);
+  margin: 0 0 1.25rem;
+}
+.zone-fact {
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  max-width: 34rem;
+  margin: 0 0 1.1rem;
+}
+
+/* creatures drift at their own rate while their zone scrolls */
+.creature {
+  width: clamp(140px, 30vw, 240px);
+  height: auto;
+  margin-top: 1.5rem;
+  align-self: flex-end;
+}
+
+/* scroll-linked reveal, applied only when JS is running */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.js [data-reveal].in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* bioluminescent dots: they stand for live, glowing animals, so they twinkle */
+.glow-dot { animation: glow 3.2s ease-in-out infinite alternate; }
+@keyframes glow {
+  from { opacity: 0.25; }
+  to   { opacity: 1; }
+}
+
+/* depth gauge */
+.gauge {
+  position: fixed;
+  right: clamp(0.5rem, 2vw, 1.5rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+.gauge-track {
+  width: 3px;
+  height: 34vh;
+  background: rgba(195, 217, 228, 0.35);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.gauge-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+.gauge-depth {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  writing-mode: vertical-rl;
+}
+
+/* footer */
+.site-footer {
+  background: var(--surface-7);
+  color: var(--ink-soft);
+  padding: 3rem clamp(1.25rem, 6vw, 5rem);
+  font-size: 0.9rem;
+}
+.site-footer p { max-width: 40rem; margin: 0 0 0.75rem; }
+
+/* narrow screens: gauge stays clear of the text */
+@media (max-width: 520px) {
+  .gauge { right: 0.35rem; }
+  .gauge-depth { font-size: 0.75rem; }
+}
+
+/* reduced motion: no smooth scrolling, no reveals, no twinkle; everything visible */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .glow-dot { animation: none; }
+  .btn:active { transform: none; }
+}
